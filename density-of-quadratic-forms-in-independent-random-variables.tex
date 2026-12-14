@@ -1,0 +1,1520 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{tikz}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\avT}{\frac{1}{T}\int_T^{2T}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\logp}{\log_+}
+\newcommand{\calD}{\mathcal D}
+
+\title[Density of quadratic forms]{On the density of quadratic forms in independent random variables}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\author{Sasha Sodin}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{alexander.sodin@mail.huji.ac.il}
+
+\hypersetup{pdftitle={On the density of quadratic forms in independent random variables},
+pdfauthor={Yitzchak Shmalo and Sasha Sodin}}
+
+\begin{document}
+
+\begin{abstract}
+Let $X_1,\ldots,X_n$ be independent real random variables with densities
+bounded by $K$, and let $A$ be a real symmetric matrix. We show that if
+at least three eigenvalues of $A$ have absolute value at least $s>0$,
+then $X^TAX+b^TX+c$ has a continuous density bounded by $CK^2/s$,
+where $C$ is an absolute constant. The number three is optimal. With
+two such eigenvalues we obtain the bound $Cu\log(e/u)$ for the
+probability of an interval of length $2us/K^2$, $0<u\le1$, and this
+order is optimal. The main step is a Fourier estimate for a submatrix
+whose row and column sets may intersect. We also consider independent
+coordinates with densities in $L^p$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $X=(X_1,\ldots,X_n)^T$ be a random vector with independent real
+coordinates. We assume that each $X_i$ has a density $f_i$ with respect
+to Lebesgue measure and that
+\begin{equation}\label{eq:cap}
+                         \|f_i\|_\infty\le K,\qquad 1\le i\le n .
+\end{equation}
+For a real symmetric $n\times n$ matrix $A$, $b\in\R^n$ and $c\in\R$, put
+\begin{equation}\label{eq:model}
+                         Q=X^TAX+b^TX+c .
+\end{equation}
+How many eigenvalues of $A$ have to be bounded away from zero for the
+density of $Q$ to be bounded uniformly in $n$?
+
+For standard Gaussian coordinates one can diagonalize $A$. If
+$\lambda_1,\ldots,\lambda_n$ are its eigenvalues, the Gaussian integral gives
+\[
+ \big|\E e^{itQ}\big|\le\prod_{j=1}^n(1+4t^2\lambda_j^2)^{-1/4}.
+\]
+Three eigenvalues of absolute value at least $s$ give an integrable
+majorant with integral $O(s^{-1})$. For general product measures an
+orthogonal change of coordinates may destroy independence. We show
+that the same number of eigenvalues suffices under~\eqref{eq:cap}.
+
+Write $s_1(M)\ge s_2(M)\ge\cdots$ for the singular values of $M$, padded
+with zeros. Thus $s_j(A)$ is the $j$th largest of the numbers
+$|\lambda_1|,\ldots,|\lambda_n|$, counted with multiplicity.
+
+\begin{theorem}\label{main}
+Suppose that \eqref{eq:cap} holds and $s_3(A)>0$. Then $Q$ has a
+continuous density $p_Q$ vanishing at infinity and
+\begin{equation}\label{mainbound}
+                  \|p_Q\|_\infty\le\frac{CK^2}{s_3(A)} .
+\end{equation}
+The constant $C$ is independent of $n$, $A$, $b$, $c$ and the laws of
+the coordinates.
+\end{theorem}
+
+In particular, the density at zero is well defined and
+\[
+              \lim_{h\downarrow0}\frac{\PP(|Q|\le h)}{2h}
+                   =p_Q(0)\le \frac{CK^2}{s_3(A)} .
+\]
+The powers of $K$ and $s_3(A)$ in~\eqref{mainbound} are forced by
+scaling.
+
+Two eigenvalues do not suffice. Indeed, if $X_1,X_2$ are independent
+and uniform on $[-1,1]$, the form $X_1X_2$ has eigenvalues $\pm 1/2$
+and density $\frac12\log(1/|z|)$ for $0<|z|<1$.
+For two eigenvalues we shall use the following estimate.
+
+\begin{theorem}\label{smallball}
+Suppose that \eqref{eq:cap} holds and $s_2(A)>0$. For $0<h\le s_2(A)/K^2$
+put $u=K^2h/s_2(A)$. Then
+\begin{equation}\label{eq:smallball}
+        \sup_{z\in\R}\PP(|Q-z|\le h)
+             \le C u\log(e/u).
+\end{equation}
+In particular, for $0<\alpha<1$,
+\[
+   \sup_{z\in\R}\E|Q-z|^{-\alpha}\le C_\alpha(K^2/s_2(A))^\alpha .
+\]
+\end{theorem}
+
+The example above shows that~\eqref{eq:smallball} is sharp up to the
+value of $C$.
+
+\subsection*{Motivation}
+The interest in this question came from random matrix theory. Let $H=(h_{jk})$ be a Wigner matrix and let
+$\mathcal N_I$ be the number of its eigenvalues in an interval $I$.
+A Wegner estimate bounds $\E\mathcal N_I$ by $CN|I|$, also for intervals
+much shorter than the eigenvalue spacing. By the Schur complement
+formula,
+\[
+ \big((H-z)^{-1}\big)_{11}
+   =\big(h_{11}-z-a^T(H^{(1)}-z)^{-1}a\big)^{-1},
+\]
+where $a=(h_{12},\ldots,h_{1N})^T$ is independent of the minor $H^{(1)}$.
+Conditionally on $H^{(1)}$, the denominator is a quadratic form in
+independent variables, whose matrix has large eigenvalues coming from the
+eigenvalues of $H^{(1)}$ near $\operatorname{Re}z$. This reduction
+underlies the Wegner estimates of Erd\H{o}s, Schlein and Yau~\cite{ESY}
+and of Maltsev and Schlein~\cite{MSWegner,MSDOS}, which are proved for
+Hermitian matrices under regularity assumptions on the density of the
+entries.
+
+Theorem~\ref{main} combined with the argument of Maltsev and
+Schlein~\cite{MSWegner,MSDOS} yields the following Wegner estimate.
+
+\begin{corollary}\label{cor:wegner}
+For $N\ge4$, let $H=(h_{jk})$ be a real symmetric $N\times N$ matrix whose entries
+$h_{jk}$, $j\le k$, are independent. Suppose that the off-diagonal
+entries are identically distributed with mean zero and variance $1/N$,
+that the diagonal entries are identically distributed, and that for some
+$\delta_0>0$ and $D<\infty$
+\[
+ \E\exp\big(\delta_0Nh_{jk}^2\big)\le D,\qquad 1\le j\le k\le N .
+\]
+Suppose also that the off-diagonal entries $N^{1/2}h_{jk}$ have
+densities bounded by $K$. Then for every $\kappa>0$
+\[
+ \E\mathcal N_I\le C K^2N|I|,\qquad I\subset[-2+\kappa,2-\kappa],
+\]
+where $C$ depends only on $\kappa$, $\delta_0$ and $D$.
+\end{corollary}
+
+No regularity of the density is assumed beyond boundedness. For this
+application when $N$ is sufficiently large, Theorem~\ref{main} is more than is needed: a version with
+$s_3$ replaced by $s_m$ for a fixed $m$, say $m=300$ or even
+$m=3\,000\,000$, would suffice, and so would the bound of~\cite{Five}
+with five eigenvalues. It is nevertheless pleasant to have the optimal
+number of eigenvalues.
+
+\subsection*{Context}
+For linear forms the corresponding question is classical. If the
+coordinates satisfy~\eqref{eq:cap} and $\|b\|=1$, then $b^TX$ has a
+density bounded by $\sqrt2K$, and the constant is optimal. Indeed, by a
+theorem of Rogozin~\cite{Rogozin} the maximum of the density is largest
+when the $X_i$ are uniform on intervals of length $1/K$ centered at zero. In that case
+the density at zero is $K$ times the volume of a central hyperplane
+section of the unit cube, which is at most $\sqrt2$ by Ball's cube
+slicing theorem~\cite{Ball}. This argument, and its extension to projections of
+higher rank, are explained by Livshyts, Paouris and
+Pivovarov~\cite{LPP}. Without sharp constants, the projection theorem of
+Rudelson and Vershynin~\cite{RV} gives a bound $(CK)^j/\vol(L)$ for the
+density of $LX$. The weaker form needed here is proved in
+Lemma~\ref{proj} below. Ball and
+Nazarov~\cite{BN} proved a version for concentration functions: if
+$\xi_j$ are independent copies of a real random variable $\xi_0$ and
+$\sum_ja_j^2=1$, then
+$\sup_L\PP(|\sum_ja_j\xi_j-L|<\eps)\le A\sup_L\PP(|\xi_0-L|<\eps)$ for every
+$\eps>0$, with an absolute constant $A$. A key step in~\cite{BN} is the
+bound~\eqref{power} below for the integrals of powers of a characteristic
+function, on which our proof of Lemma~\ref{proj} is based.
+
+\subsection*{The argument}
+In the proofs we normalize $K=1$; the general case follows by scaling.
+
+\emph{Disjoint row and column sets.} If $I\sqcup J=\{1,\ldots,n\}$, the
+cross term in~\eqref{eq:model} is $2X_I^TA_{I,J}X_J$. Density estimates
+for bilinear forms in two independent vectors were obtained by Banks,
+Garza-Vargas, Kulkarni and Srivastava~\cite{BGKS}. Here one has to keep
+the two quadratic forms in $X_I$ and $X_J$. Lemma~\ref{ordinary}, taken
+from~\cite{Five}, bounds the characteristic function uniformly in these
+two forms. The bound is integrable as soon as the sum of squares of the
+third order minors of $A_{I,J}$ is bounded below. In~\cite{Five} this
+led to the bound $270K^2/s_5(A)$.
+
+\emph{Why disjoint sets do not suffice for three eigenvalues.} Let
+$v=\ell^{-1/2}(1,\ldots,1)^T\in\R^\ell$ and put
+\[
+ B=\begin{pmatrix}0&v^T\\ v&0\end{pmatrix},\qquad
+ A=\begin{pmatrix}B&0\\0&B\end{pmatrix}.
+\]
+The four nonzero eigenvalues of $A$ are $1,1,-1,-1$ and its largest
+entry is $\ell^{-1/2}$. For every partition $I,J$, each copy of $B$
+contributes at most one to the rank of $A_{I,J}$. Thus all the third
+order minors of $A_{I,J}$ vanish.
+
+\emph{Intersecting row and column sets.} We use instead the blocks
+$A_{H\cup W,H\cup Z}$, where $H,Z,W$ partition the indices and $H$
+consists of one or two indices; see Figure~\ref{fig:blocks}. After an
+application of the Cauchy--Schwarz inequality in $X_W$, the two copies of
+a coordinate in $H$ give rise to the integral
+\[
+                    \int_\R f(x)f(x-h)e^{i\omega x}\dd x .
+\]
+The squared modulus of this integral is positive definite in
+$(h,\omega)$. This allows us to restrict to a fixed linear subspace while
+averaging in the Fourier variable. In the normalization $K=s_3(A)=1$,
+when the entries of $A$ are sufficiently small, we obtain
+\[
+       \frac1T\int_T^{2T}|\E e^{itQ}|\dd t
+                   \le C T^{-5/4}\log^{1/4}(eT),\qquad T\ge1.
+\]
+The exponent $5/4$ exceeds one, which gives the summability needed for
+Fourier inversion.
+
+\emph{Two eigenvalues and large entries.} Theorem~\ref{smallball} does
+not use the Fourier estimate for intersecting sets. For small entries, either
+Lemma~\ref{ordinary} applies, or we condition on all coordinates but one
+and complete the square in it; the remaining form then has one very
+large eigenvalue. If some entry of $A$ is large, completing the square in
+one or two coordinates reduces Theorem~\ref{main} to
+Theorem~\ref{smallball} and to an estimate for one eigenvalue.
+
+\emph{Plan of the paper.} Section~\ref{sec:cross} contains the
+projection estimates and the estimate for disjoint sets.
+Section~\ref{sec:repeated} contains the Fourier estimate for intersecting
+sets, and Section~\ref{sec:algebra} shows how to choose $H,Z,W$.
+Theorems~\ref{main} and~\ref{smallball} are proved in
+Section~\ref{sec:finish}, and Section~\ref{sec:extensions} discusses
+extensions.
+
+\section{Projection estimates and disjoint minors}\label{sec:cross}
+\emph{Conventions.} Until the rescaling in Section~\ref{sec:finish} we
+assume $K=1$. We write $\widehat f(t)=\int e^{itx}f(x)\dd x$ and
+$\phi_Q(t)=\E e^{itQ}$, and $\psi_i$ denotes the characteristic function
+of $X_i$. All Fourier estimates may first be proved for
+smooth compactly supported densities. For general densities, convolve
+$\min(f_i,\one_{[-N,N]})$ with a smooth compactly supported probability kernel of width
+$1/N$ and put its missing mass in a disjoint smooth bump of height at most
+one. These probability densities converge in $L^1$ and preserve the cap.
+For fixed $n$ the product laws converge in total variation, so all the
+finite frequency estimates and interval inequalities pass to the limit.
+
+\begin{lemma}[Ball--Nazarov~\cite{BN}]\label{bn}
+If $\psi$ is the characteristic function of a probability density
+bounded by one, then
+\begin{equation}\label{power}
+           \int_\R |\psi(t)|^p\dd t\le C/\sqrt p,\qquad p\ge2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We reproduce the argument of~\cite{BN}. Let $f$ be the density. The function
+$g(x)=\int f(y)f(y+x)\dd y$ is an even probability density, and
+\[
+ |\psi(t)|^2=\int g(x)\cos(tx)\dd x=1-2\int g(x)\sin^2(tx/2)\dd x .
+\]
+Let $0<\delta\le1/2$ and $m=\lfloor1/(2\delta)\rfloor$, so that
+$m\ge1/(4\delta)$ and $m\delta\le1/2$. If $|\psi(t)|\ge1-\delta^2$, then
+$\int g(x)\sin^2(tx/2)\dd x\le\delta^2$. Since $|\sin(my)|\le m|\sin y|$, it
+follows that $\int g(x)\sin^2(mtx/2)\dd x\le1/4$, that is,
+$|\psi(mt)|^2\ge1/2$. By Plancherel the set where $|\psi|^2\ge1/2$ has
+measure at most $2\int|\psi|^2\le4\pi$. Hence
+\[
+ \big|\{t:|\psi(t)|\ge1-\delta^2\}\big|\le\frac{4\pi}{m}\le16\pi\delta .
+\]
+On the set where $|\psi|<3/4$ we use $|\psi|^p\le(3/4)^{p-2}|\psi|^2$,
+whose integral is at most $2\pi(3/4)^{p-2}$. On the complement, the layer
+cake formula and the substitution $u=1-\delta^2$ give
+\[
+ \int_{\{|\psi|\ge3/4\}}|\psi|^p
+ \le8\pi\Big(\frac34\Big)^p
+ +\int_0^{1/2}p(1-\delta^2)^{p-1}\,16\pi\delta\cdot2\delta\dd\delta
+ \le8\pi\Big(\frac34\Big)^p+32\pi p\int_0^\infty\delta^2e^{-(p-1)\delta^2}\dd\delta .
+\]
+The last integral equals $\frac{\sqrt\pi}4(p-1)^{-3/2}$, and
+\eqref{power} follows.
+\end{proof}
+
+\emph{Notation.} For a matrix $L$ with $j$ rows write
+$\vol(L)=\det(LL^T)^{1/2}$. For a matrix $M$ let $M_S$ denote its rows
+in $S$, and $M_{S,T}$ its submatrix with rows in $S$ and columns in $T$.
+Put
+\[
+ E_j(M)=\sum_{|S|=j}\vol(M_S)^2=e_j(MM^T),\quad
+ \calD_j(A)=\sum_{\substack{|S|=|T|=j\\S\cap T=\varnothing}}
+                        \det(A_{S,T})^2 .
+\]
+Here $e_j$ is the $j$th elementary symmetric function of the eigenvalues.
+The identities are Cauchy--Binet. We take empty volumes and $E_0$ equal
+to one. Assign each index independently to $I$ or $J$ with probability $1/2$
+each. Then $\E E_j(A_{I,J})=4^{-j}\calD_j(A)$.
+
+\begin{lemma}\label{weights}
+Let $\psi_i$ be characteristic functions. Let $\pi_S$ be probabilities
+on $j$-sets with marginals
+$\alpha_i=\sum_{S\ni i}\pi_S\le1/2$. Write $\Psi=\prod_i|\psi_i(2tL_i)|$,
+where the $L_i$ are real-valued functions. If the integrals on the right are finite, then for any positive measure $\nu$,
+\[
+ \int\Psi\dd\nu\le
+ \prod_{\pi_S>0}\left(\int \prod_{i\in S}
+          |\psi_i(2tL_i)|^{1/\alpha_i}\dd\nu\right)^{\pi_S}.
+\]
+If $\pi_S=d_S^2/D^2$ and $D^2=\sum_S d_S^2>0$, $d_S\ge0$, then
+\begin{equation}\label{jensen}
+ \prod_{\pi_S>0}\left(\frac{\prod_{i\in S}\sqrt{\alpha_i}}{d_S}\right)^{\pi_S}
+             \le \frac{(j^j/j!)^{1/2}}{D}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Discard the factors of zero marginal and apply H\"older. For the second
+assertion take the weighted arithmetic mean of the squares. Use
+$\sum_S\prod_{i\in S}\alpha_i\le (\sum_i\alpha_i)^j/j!=j^j/j!$.
+\end{proof}
+
+\begin{lemma}\label{proj}
+For every $j\ge1$ there is $C_j<\infty$ with the following property. If
+$X_1,\ldots,X_n$ are independent with densities at most one and $L$ is a
+real $j\times n$ matrix of rank $j$, then $LX$ has a density and
+\begin{equation}\label{projection}
+          \|p_{LX}\|_\infty\le C_j/\vol(L).
+\end{equation}
+\end{lemma}
+This is a weak form of the projection theorem of Rudelson and
+Vershynin~\cite[Theorem~1.1]{RV}, who obtain $C_j=C^j$. We give a proof
+based on~\eqref{power}. By~\eqref{projection} applied to $X-X'$ for an
+independent copy $X'$, the same bound holds for differences, because
+their coordinates are independent with densities at most one.
+\begin{proof}
+Let $c_i\in\R^j$ be the columns of $L$, let $L_S$ be the $j\times j$
+submatrix formed by the columns in $S$, and put
+$\alpha_i=c_i^T(LL^T)^{-1}c_i$. These are the diagonal entries of the
+orthogonal projection $L^T(LL^T)^{-1}L$, so $0\le\alpha_i\le1$ and
+$\sum_i\alpha_i=j$. By Cauchy--Binet,
+$\det(LL^T)=\sum_{|S|=j}\det(L_S)^2$. Applying this to
+$L\diag(t_i)^{1/2}$ and differentiating in $t_i$ at $(1,\ldots,1)$, we see
+that the probabilities $\pi_S=\det(L_S)^2/\det(LL^T)$ have marginals
+$\sum_{S\ni i}\pi_S=\alpha_i$.
+
+Suppose first that $\alpha_i\le1/2$ for every $i$. If $\psi_i$ is the
+characteristic function of $X_i$, the characteristic function of $LX$ is
+$\xi\mapsto\prod_i\psi_i(\langle c_i,\xi\rangle)$. Apply
+Lemma~\ref{weights} to Lebesgue measure on $\R^j$. For $\pi_S>0$ the
+change of variables $\eta=L_S^T\xi$ and~\eqref{power} give
+\[
+ \int_{\R^j}\prod_{i\in S}|\psi_i(\langle c_i,\xi\rangle)|^{1/\alpha_i}\dd\xi
+ =\frac1{|\det L_S|}\prod_{i\in S}\int_\R|\psi_i|^{1/\alpha_i}
+ \le\frac{C^j\prod_{i\in S}\sqrt{\alpha_i}}{|\det L_S|}.
+\]
+By~\eqref{jensen} with $d_S=|\det L_S|$ and $D=\vol(L)$, the
+characteristic function of $LX$ has $L^1$ norm at most
+$C^j(j^j/j!)^{1/2}/\vol(L)$. Fourier inversion gives a continuous density
+satisfying~\eqref{projection}.
+
+Otherwise fix $i$ with $\alpha_i>1/2$. Let $u=c_i/|c_i|$, let $P$ be the
+orthogonal projection onto $u^\perp\cong\R^{j-1}$, and let $L'$ and $X'$
+be obtained by deleting the $i$th column of $L$ and the $i$th coordinate
+of $X$. In an orthonormal basis starting with $u$, the matrices $LL^T$ and
+$L'L'^T$ differ only in the first diagonal entry, by $|c_i|^2$. Expanding
+the determinant along the first row and using the matrix determinant
+lemma, we get
+\[
+ |c_i|^2\vol(PL')^2=\det(LL^T)-\det(L'L'^T)=\alpha_i\det(LL^T)
+ \ge\tfrac12\vol(L)^2 .
+\]
+In particular $PL'$ has rank $j-1$. Now
+$LX=(|c_i|X_i+\langle u,L'X'\rangle)u+PL'X'$. Conditionally on $X'$, the
+coefficient of $u$ has density at most $1/|c_i|$. Hence
+$\|p_{LX}\|_\infty\le|c_i|^{-1}\|p_{PL'X'}\|_\infty$, where for $j=1$ the
+last factor is replaced by one. By induction on $j$,
+$\|p_{LX}\|_\infty\le C_{j-1}/(|c_i|\vol(PL'))\le\sqrt2\,C_{j-1}/\vol(L)$,
+with $C_0=1$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem~4.1]{Five}}]\label{ordinary}
+Let $I\sqcup J=\{1,\ldots,n\}$ be a partition, and put $M=A_{I,J}$.
+If $j\ge1$ and $E_j(M)>0$, then
+\[
+       |\phi_Q(t)|^2\le C_j |t|^{-j} E_j(M)^{-1/2}\qquad(t\ne0).
+\]
+\end{lemma}
+\begin{proof}
+Give each $j$-set of rows mass $\vol(M_S)^2$.
+Starting with $H=\varnothing$, restrict to sets containing a row of
+conditional marginal greater than $1/2$ whenever one exists outside $H$,
+and add that row to $H$. At termination the remaining mass $D^2$ is at
+least $2^{-j}E_j(M)$. Write $k=|H|$. The sets $S=H\cup U$ still present
+induce probabilities $\pi_U=\vol(M_{H\cup U})^2/D^2$ on $(j-k)$-sets
+with marginals at most $1/2$.
+
+Put $Y=X_J$, $x=X_{I\setminus H}$ and $L=M_H$. As $H$ is contained
+in a set of $j$ linearly independent rows, $L$ has full row rank. For fixed $x$, integrate
+the $H$ coordinates first. The result is an integral of
+$\widehat a(2t(LY+\ell(x)))$ against the phase
+$\exp(itR(x,Y))$ and the law of $Y$, where $a$ is the product density on
+$H$ times its internal phase, $\|a\|_2\le1$, and
+$\ell(x)=A_{H,I\setminus H}x$. Here
+$R(x,Y)=2x^TM_{I\setminus H}Y+G(Y)+F(x)$, where $G$ and $F$ collect
+the terms in $Y$ alone and in $x$ alone, respectively.
+Let $\nu_x$ be the pushforward of this phased law by $L$.
+It has a density bounded in modulus by $p_{LY}$.
+Cauchy--Schwarz, Plancherel and Jensen give
+$|\phi_Q(t)|^2\le C_j|t|^{-k}\E_x\|\nu_x\|_2^2$.
+For $k=0$ this just squares the conditional expectation.
+Let $D'=Y-Y'$ for an independent copy $Y'$. Take a smooth compactly
+supported probability mollifier $\rho_\eps$ and put
+$\kappa_\eps=\rho_\eps*\widetilde\rho_\eps$, where
+$\widetilde\rho_\eps(x)=\rho_\eps(-x)$. Then
+\[
+ \E_x\|\nu_x\|_2^2\le\liminf_{\eps\downarrow0}
+ \E\left[\kappa_\eps(LD')\prod_{i\in I\setminus H}
+                  |\psi_i(2t M_i D')|\right].
+\]
+Indeed expand $\|\nu_x*\rho_\eps\|_2^2$, average in $x$ and take absolute
+values. Convergence follows from $L^2$ approximation and domination by
+$\|p_{LY}\|_2^2$. For $k=0$ omit the kernel.
+Apply Lemma~\ref{weights} with the kernel included in the measure.
+For each $U$, \eqref{projection} on the rows $H\cup U$ followed by
+\eqref{power} bounds its integral by
+\[
+ C_j |t|^{-(j-k)}\frac{\prod_{i\in U}\sqrt{\alpha_i}}{\vol(M_{H\cup U})}.
+\]
+Equation \eqref{jensen} finishes the proof, with the empty product
+interpreted directly when $k=j$.
+\end{proof}
+
+\section{A Fourier estimate for intersecting row and column sets}\label{sec:repeated}
+
+Let $H,Z,W$ partition the coordinates, put $k=|H|$, $1\le k\le r\le2$,
+and order the columns in $H\cup Z$ with $H$ first. Set
+\[
+          R=A_{W,H\cup Z},\qquad G=A_{H,H\cup Z},
+\]
+see Figure~\ref{fig:blocks}. In this section $r=2$ is the case of
+interest; it is used for three eigenvalues.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.62,every node/.style={font=\small}]
+ % left panel: disjoint sets
+ \begin{scope}
+  \draw (0,0) rectangle (6,6);
+  \fill[blue!18] (2.5,6) rectangle (6,3.5);
+  \fill[blue!18] (0,3.5) rectangle (2.5,0);
+  \draw[thick] (0,6) rectangle (6,0);
+  \draw (0,3.5) -- (6,3.5); \draw (2.5,0) -- (2.5,6);
+  \node at (4.25,4.75) {$A_{I,J}$};
+  \node at (1.25,1.75) {$A_{J,I}$};
+  \node[above] at (1.25,6) {$I$}; \node[above] at (4.25,6) {$J$};
+  \node[left] at (0,4.75) {$I$}; \node[left] at (0,1.75) {$J$};
+  \node at (3,-1.1) {disjoint row and column sets};
+ \end{scope}
+ % right panel: intersecting sets
+ \begin{scope}[xshift=9cm]
+  \fill[orange!30] (0,6) rectangle (3.0,5.3);
+  \fill[blue!18] (0,2.5) rectangle (3.0,0);
+  \fill[blue!40] (0,2.5) rectangle (0.7,0);
+  \draw[thick] (0,0) rectangle (6,6);
+  \draw (0.7,0) -- (0.7,6); \draw (3.0,0) -- (3.0,6);
+  \draw (0,5.3) -- (6,5.3); \draw (0,2.5) -- (6,2.5);
+  \node at (1.85,5.65) {$G$};
+  \node at (1.85,1.25) {$R$};
+  \node[above] at (0.35,6) {$H$}; \node[above] at (1.85,6) {$Z$};
+  \node[above] at (4.5,6) {$W$};
+  \node[left] at (0,5.65) {$H$}; \node[left] at (0,3.9) {$Z$};
+  \node[left] at (0,1.25) {$W$};
+  \node[below] at (0.35,0) {$x$}; \node[below] at (1.85,0) {$z$};
+  \node[below] at (4.5,0) {$y$};
+  \node at (3,-1.1) {intersecting row and column sets};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: the block $A_{I,J}$ of Lemma~\ref{ordinary}. Right: the
+blocks $G=A_{H,H\cup Z}$ and $R=A_{W,H\cup Z}$ of
+Section~\ref{sec:repeated}. The indices in $H$ label both rows and
+columns. The Cauchy--Schwarz inequality is applied in $y=X_W$, and the
+columns carry $u=(x,z)$ with $x=X_H$ and $z=X_Z$. The darker part of $R$
+is formed by its columns in $H$, which enter the matrix $B_0$ of
+condition~(i).}
+\label{fig:blocks}
+\end{figure}
+
+We use two $|W|\times r$ matrices $B_0,B_1$. The following hypotheses
+will be verified in Section~\ref{sec:algebra} for a fixed $\eta>0$.
+\begin{enumerate}
+\item[(i)] $B_0$ consists of the first $k$ columns of $R$, followed,
+if $k<r$, by $R_{\cdot,Z} v$, where $R_{\cdot,Z}$ consists of the columns indexed by $Z$
+and $v$ is a unit vector in $\R^Z$.
+\item[(ii)] For some $q\in\R^k$, $\|q\|\le1$, the row $g=q^TG$ satisfies
+$\|g\|\ge\eta$. There is a matrix $V$ with $r$ orthonormal columns in
+$\ker g$ such that $B_1=RV$.
+\item[(iii)] For $b=0,1$, $\det(B_b^TB_b)^{1/2}\ge\eta$, and each diagonal entry of
+$B_b(B_b^TB_b)^{-1}B_b^T$ is at most $1/2$.
+\end{enumerate}
+The two conditions on $B_0$ and $B_1$ have different uses.
+The columns indexed by $H$ in (i) allow integration against Lebesgue
+measure in the corresponding variables. Condition (ii) keeps one more
+direction for averaging in $t$. In (iii) the diagonal entries are the
+squared lengths of the projections of the coordinate vectors onto the
+column space of $B_b$.
+
+\begin{proposition}\label{overlap}
+Under (i)--(iii), for $T\ge1$,
+\begin{equation}\label{shell}
+ \avT |\phi_Q(t)|\dd t
+       \le C_\eta T^{-r/2}\left(\frac{\log(eT)}{T}\right)^{1/4}.
+\end{equation}
+\end{proposition}
+
+The proof has four steps. Two applications of the Cauchy--Schwarz
+inequality bound $|\phi_Q|^2$ by $\sqrt{I_0I_1}$, where $I_0$ is an
+integral against Lebesgue measure in the differences of the coordinates
+in $H$, and $I_1$ carries the extra factor~$\mathcal A_t$. The integral
+$I_0$ is handled with the weights of $B_0$. For $I_1$, positive
+definiteness reduces each term to the fiber through the origin, and
+averaging in $t$ on that fiber gives an extra factor $T^{-1}\log(eT)$.
+
+\begin{proof}
+\emph{Two applications of Cauchy--Schwarz.}
+Write $x=X_H$, $z=X_Z$, $y=X_W$, and $u=(x,z)$.
+The phase is $F(u)+2y^TRu+J(y)$. Cauchy--Schwarz in $y$ gives
+\[
+ |\phi_Q(t)|^2\le \E_y\big|\E_u e^{it(F(u)+2y^TRu)}\big|^2.
+\]
+Introduce an independent $u'=(x',z')$, and write $h=x-x'$, $d=z-z'$,
+$\Delta=(h,d)$. In the difference $F(u)-F(u')$, the coefficient of
+$x$ with $h,z,z'$ fixed is $2G\Delta$. For $j\in H$ put
+\[
+ F_j(h_j,\omega)=\int f_j(a)f_j(a-h_j)e^{i\omega a}\dd a,\quad
+ w_j(h_j)=F_j(h_j,0),\qquad w(h)=\prod_{j\in H}w_j(h_j).
+\]
+Write $p(d)$ for the density of $z-z'$, and define
+\[
+ \Psi_t(\Delta)=\prod_{i\in W}|\psi_i(2tR_i\Delta)|,\qquad
+ \mathcal A_t(\Delta)=\prod_{j\in H}|F_j(h_j,2tG_j\Delta)|^2 .
+\]
+Integrate in $x$ and $y$ before removing the remaining phases.
+Cauchy--Schwarz a second time yields
+\begin{align}
+ |\phi_Q(t)|^2
+ &\le \int p(d)\Psi_t(\Delta)\mathcal A_t(\Delta)^{1/2}\dd h\dd d
+       \le I_0(t)^{1/2}I_1(t)^{1/2},\label{cs}\\
+ I_0(t)&=\int p(d)\Psi_t(\Delta)\dd h\dd d,\qquad
+ I_1(t)=\int p(d)\Psi_t(\Delta)\mathcal A_t(\Delta)\dd h\dd d .\notag
+\end{align}
+The measure in $h$ in $I_0$ is Lebesgue measure. In particular one
+cannot insert the density $w(h)$ in $I_0$ while keeping $I_1$ unchanged.
+We use different weights for the two integrals.
+
+For $b=0,1$ give each $r$-set $S\subset W$ weight proportional to
+$d_{b,S}^2=|\det((B_b)_S)|^2$. Write
+\[
+  D_b^2=\sum_S d_{b,S}^2=\det(B_b^TB_b)\ge\eta^2,\qquad
+  \pi_{b,S}=d_{b,S}^2/D_b^2,\qquad
+  \alpha_{b,i}=\sum_{S\ni i}\pi_{b,S}.
+\]
+To identify the marginals, differentiate the Cauchy--Binet expansion of
+$\det(B_b^T\diag(t_i)B_b)$ in $t_i$ at $(1,\ldots,1)$. The logarithmic
+derivative is
+\[
+            \alpha_{b,i}=\big[B_b(B_b^TB_b)^{-1}B_b^T\big]_{ii}.
+\]
+Thus (iii) allows us to apply Lemma~\ref{weights} for both choices of $b$.
+
+\smallskip
+\noindent\emph{The unweighted integral.}
+For $d_{0,S}>0$ the image of $\dd h\,p(d)\dd d$ under $R_S$ has a
+density at most $C/d_{0,S}$. If $k=r$, change variables in $h$. Otherwise
+$r=2,k=1$. Write $a$ for the first column of $R_S$ and $N$ for the
+remaining columns. Project onto a unit vector $e\perp a$, and use
+\eqref{projection} for $e^TNd$. Integration in $h$ on the other axis
+gives the bound $C/(\|a\|\|e^TN\|)\le C/|\det[a,Nv]|$.
+Apply Lemma~\ref{weights} with $\pi_{0,S}$. Use
+\eqref{power} on these $r$ image coordinates and then \eqref{jensen}.
+It follows that
+\begin{equation}\label{I0}
+                   I_0(t)\le C_\eta |t|^{-r}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Why the central fiber suffices.}
+For a bounded density $f$ and $F(h,\omega)=\int f(a)f(a-h)e^{i\omega a}\dd a$,
+the function $|F(h,\omega)|^2$ is positive definite jointly in
+$(h,\omega)$. In fact, with $f_v(a)=f(a)f(a-v)$,
+\begin{equation}\label{pd}
+ |F(h,\omega)|^2=\int e^{i\omega v}
+              \left(\int f_v(a)f_v(a-h)\dd a\right)\dd v .
+\end{equation}
+The substitution $v=a-a'$ in the squared modulus gives \eqref{pd}.
+The inner integral is an autocorrelation in $h$ with nonnegative
+Fourier transform. Multiplication by a character in $\omega$ and
+integration preserve positive definiteness. The latter operation is
+justified by $\int\|f_v\|_2^2\dd v=\|f\|_2^4$. Since $p$ is also an
+autocorrelation, the function $p(d)\mathcal A_t(\Delta)$ is positive
+definite on the full difference space, by linear pullback and multiplication.
+
+Fix $S$ with $d_{1,S}>0$ and write $L=R_S$. The image under $L$ of
+$p(d)\mathcal A_t(\Delta)\dd\Delta$ has a density $b_t(\ell)$.
+For smooth compactly supported inputs its Fourier transform is the
+restriction of a nonnegative Fourier transform to the image of $L^T$.
+The density is smooth of compact support, so inversion gives
+\begin{equation}\label{maximum}
+                 0\le b_t(\ell)\le b_t(0).
+\end{equation}
+This fixes the fiber before averaging in $t$. In particular, the translating vector may depend on the frequency.
+
+\smallskip
+\noindent\emph{Frequency averaging.}
+We have $|F_j|\le w_j\le1$ and, by Plancherel,
+$\int|F_j(h_j,\omega)|^2\dd\omega\le 2\pi w_j(h_j)$.
+Use this for a component satisfying
+$|G_j\Delta|\ge |g\Delta|/\sqrt{k}$, and use the first bound for the
+other components. Pointwise in $\Delta$,
+\begin{equation}\label{taverage}
+  \avT \mathcal A_t(\Delta)\dd t
+  \le C w(h)\min\{1,(T|g\Delta|)^{-1}\}.
+\end{equation}
+For the product probability measure $w(h)p(d)\dd h\dd d$, all coordinate
+densities are bounded by one. Its images by $L$ and by $\binom{L}{g}$
+have density bounds $C/d_{1,S}$ and $C/(\eta d_{1,S})$, respectively.
+Indeed $\vol(L)\ge|\det(LV)|=d_{1,S}$ and
+\[
+       \vol\binom{L}{g}=\|g\|\vol(LP_{\ker g})\ge\eta d_{1,S}.
+\]
+Here $P_{\ker g}$ is orthogonal projection. To integrate \eqref{taverage}
+on $L\Delta=0$, let $\mu(\Delta)=w(h)p(d)$ and let $\rho$ be the joint
+density of $(L\Delta,g\Delta)$ under $\mu$. For any bounded nonnegative
+Borel function $a$, linear disintegration gives
+\[
+ \frac1{\vol(L)}\int_{\ker L} \mu(\Delta)a(g\Delta)\dd\sigma(\Delta)
+                      =\int_{\R} a(v)\rho(0,v)\dd v ,
+\]
+where $\sigma$ is Euclidean measure on the kernel. This identity follows
+by choosing orthonormal coordinates along and perpendicular to $\ker L$.
+For the smooth approximants all the projected densities are continuous,
+so the bounds hold on the indicated fiber. Consequently
+\begin{equation}\label{fiber}
+                 \avT b_t(0)\dd t\le
+                       \frac{C_\eta\log(eT)}{T d_{1,S}} .
+\end{equation}
+More explicitly, on $|g\Delta|\le1$ the integral in the extra image
+coordinate is bounded by
+\[
+ \frac{C}{\eta d_{1,S}}\int_{-1}^1\min\{1,(T|v|)^{-1}\}\dd v
+        =\frac{2C(1+\log T)}{\eta T d_{1,S}} .
+\]
+On the complement one uses $1/T$ times the marginal bound.
+
+Finally apply Lemma~\ref{weights} with $\pi_{1,S}$ and measure
+$T^{-1}\one_{[T,2T]}(t)p(d)\mathcal A_t(\Delta)\dd t\dd\Delta$. By
+\eqref{maximum} and \eqref{power}, at each $t$ the $S$ integral is at most
+$C T^{-r} b_t(0)\prod_{i\in S}\sqrt{\alpha_{1,i}}$. Equations \eqref{fiber}
+and \eqref{jensen} yield
+\[
+               \avT I_1(t)\dd t\le C_\eta T^{-r-1}\log(eT).
+\]
+By \eqref{cs} and H\"older's inequality,
+\[
+ \avT|\phi_Q(t)|\dd t
+ \le \Big(\sup_{T\le t\le 2T} I_0(t)\Big)^{1/4}
+       \Big(\avT I_1(t)\dd t\Big)^{1/4}.
+\]
+Substitution of \eqref{I0} gives \eqref{shell}.
+\end{proof}
+
+\section{Choice of the row and column sets}\label{sec:algebra}
+
+We show that the hypotheses of Section~\ref{sec:repeated} can be met when
+the entries of $A$ and its disjoint minors are small. The proof is by
+compactness. Steps~1--3 find one or two rows of $A$ which carry the large
+singular values, and show that $A$ is close in operator norm to a matrix
+of rank at most $k+r$ supported on these rows and on $r$ delocalized
+directions. Step~4 splits the remaining indices into $Z$ and $W$, and
+Step~5 constructs $B_0$ and $B_1$.
+
+\begin{proposition}\label{geometry}
+For $m=2,3$ put $r=m-1$. There is an absolute $\eta>0$ with the
+following property. Suppose $s_m(A)\ge1$ and $\max_{ij}|A_{ij}|\le\eta$.
+Then either $\calD_m(A)\ge\eta$ or a partition $H,Z,W$ satisfies
+{\rm(i)--(iii)} of Section~\ref{sec:repeated} with this $\eta$.
+\end{proposition}
+\begin{proof}
+Suppose the assertion fails for a fixed $m$. For each $l$ choose a matrix for which the
+conclusion fails with $\eta=1/l$. Thus we have a sequence with
+$s_m(A)\ge1$, $\max_{i,j}|A_{ij}|\to0$ and $\calD_m(A)\to0$.
+We shall construct a partition satisfying (i)--(iii) with one fixed
+positive parameter along a subsequence.
+Throughout the proof $o(1)$ is along this sequence, and $\gtrsim1$
+means bounded below by a positive constant independent of its index.
+Delete the diagonal, writing $B=A-\diag(A)$. Then $s_m(B)\ge1-o(1)$
+and $\calD_m(B)=\calD_m(A)$. Write $\delta=\max|B_{ij}|$ and
+$M=\max_i\|B_i\|$ for the maximum row norm.
+
+\smallskip
+\noindent\emph{Step 1. Choice of one or two rows.}
+We have $M\gtrsim1$. To see this, the squared minors in $E_m(B)$ whose
+rows and columns overlap have sum at most
+$(m-1)^2 M^2 E_{m-1}(B)$. For a common index $i$ expand along its row,
+using $B_{ii}=0$. Cauchy--Schwarz costs $m-1$ on the sum of terms.
+For each remaining minor its columns contain $i$, with at most $m-1$
+choices for $i$, and the sum over deleted columns of $|B_{ij}|^2$ is
+at most $M^2$. Also
+\begin{equation}\label{elementary}
+           m E_m(B)\ge s_m(B)^2 E_{m-1}(B),
+\end{equation}
+since every product of $m-1$ squared singular values can be extended by
+a further squared singular value at least $s_m(B)^2$.
+As $E_{m-1}(B)\gtrsim1$, the assertion follows.
+
+For $m=2$ take a row of norm $M$ as $H$. For $m=3$ first consider such
+a row $h$ and put $J_0=\{h\}^c$, $u_0=B_{h,J_0}^T/M$. If
+\[
+ \max_{i\in J_0}\|(B_{J_0,J_0})_i(I-u_0u_0^T)\|=o(1),
+\]
+take $H=\{h\}$. Otherwise pass to a subsequence on which the maximum is
+bounded below and choose a pair $H$ maximizing $\vol(B_{H,H^c})$.
+In this case the maximum volume is $\gtrsim M$. Indeed use $h$ and a
+maximizing $i$ in the display. Before dropping column $i$, the squared
+area on $J_0$ is at least a fixed multiple of $M^2$. Dropping this
+column costs at most $\delta^2 M^2$ by the zero diagonal. Thus in all
+cases, writing
+\[
+ k=|H|,\quad J=H^c,\quad C=B_{H,J},\quad E=B_{J,J},
+ \qquad U=C^T(CC^T)^{-1/2},\quad P=I-UU^T ,
+\]
+we have $1\le k\le r$, $s_k(C)\gtrsim1$ and $\max_{i\in J}\|U_i\|=o(1)$.
+For $k=2$ use $s_1(C)\le\sqrt2 M$. When $k<r$ we also have
+$\max_i\|(EP)_i\|=o(1)$.
+
+\smallskip
+\noindent\emph{Step 2. A diagonal correction.}
+Define $\lambda_i=E_i C^T(CC^T)^{-1}$. Its entries are bounded.
+For $k=1$ this follows from maximal row norm. For $k=2$ replace row $j$
+of $C$ by $E_i$ on $J$. Projection onto the row space of $C$ shows
+that the resulting area is at least $|\lambda_{ij}|\vol(C)$.
+Removing column $i$ costs at most $\delta^2 M^2$ in squared area.
+The remaining columns are among the outside columns of the new pair,
+so the resulting area is at most $\vol(C)$ by maximality.
+Since $\vol(C)\gtrsim M$ in this case, the claim follows.
+
+Put $D=\diag(EP)$, $Y=(E-D)P$, and $\ell_i=\|U_i\|^2$.
+The zero diagonal gives $D_{ii}=-\lambda_i C_{\cdot i}=o(1)$ uniformly.
+In particular
+\begin{equation}\label{correct}
+ \|D\|=o(1),\qquad Y_{ii}=D_{ii}\ell_i,\qquad
+ \sum_i Y_{ii}^2=o(1),\qquad YU=0 .
+\end{equation}
+We used $\sum\ell_i=k$. Unsubscripted matrix norms are operator norms.
+
+\smallskip
+\noindent\emph{Step 3. The part outside the selected rows.}
+For $k=r$, take the $m$ rows $H\cup\{i\}$ and columns in $J\setminus\{i\}$.
+Subtracting $D_{ii}$ in position $(i,i)$ does not affect these minors.
+We may subtract linear combinations of the $C$ rows from the last row,
+thus replacing it by $Y_i$. After normalizing the first $k$ rows to
+$U^T$, Cauchy--Binet gives
+\[
+ \frac{\calD_m(B)}{\vol(C)^2}\ge
+            \sum_i\big((1-\ell_i)\|Y_i\|^2-Y_{ii}^2\big).
+\]
+Indeed the rows of $[U^T;Y_i]$ are orthogonal before column $i$ is
+removed. Subtract the outer product of that column from the row Gram
+matrix and take its determinant. By \eqref{correct}, $\|Y\|_{\HS}=o(1)$,
+so $\|EP\|=o(1)$. Symmetry yields
+\begin{equation}\label{compression}
+            E=F F^T E F F^T+o_{\rm op}(1),\qquad F=U
+                    \quad (k=r).
+\end{equation}
+
+There is just one other case, $k=1,r=2$. Write $U=u$.
+Now $\max_i\|Y_i\|=o(1)$. For $i<j$ use the three rows
+$u^T,Y_i,Y_j$. Their squared volumes sum to $E_2(Y)$.
+The sum of squared minors containing column $i$ or $j$ is at most
+\begin{equation}\label{overlaploss}
+ 3\left(2\|u\|_\infty^2 E_2(Y)
+     +\left(\sum_iY_{ii}^2+\max_j\|Y_j\|^2\right)E_1(Y)\right).
+\end{equation}
+In fact sum over ordered $i\ne j$ and expand along column $i$.
+The three terms before the factor $3$ are bounded for each pair by
+$u_i^2\|Y_i\wedge Y_j\|^2$, $Y_{ii}^2\|Y_j\|^2$ and
+$Y_{ji}^2\|Y_i\|^2$, respectively, where the wedge norm is the area
+of the two rows. The last term sums to at most
+$\max_i\|Y_i\|^2 E_1(Y)$. Every remaining minor, multiplied by $M$,
+is a disjoint minor of $B$ up to sign by the row operations just used.
+Consequently
+\[
+             (1-o(1))E_2(Y)\le o(1)+o(1)E_1(Y).
+\]
+The orthogonal complement of the range of $\diag(0,P)$ has dimension
+two. Since $CP=0$,
+\[
+ 1-o(1)\le s_3(B)\le\|B\diag(0,P)\|
+             =\|EP\|\le\|Y\|+\|D\| .
+\]
+Hence $E_1(Y)\ge\|Y\|^2\gtrsim1$. Dividing by $E_1(Y)$ and using
+\eqref{elementary} gives $s_2(Y)^2\le 2E_2(Y)/E_1(Y)=o(1)$.
+
+Let $v$ be a top unit right singular vector of $Y$. It is perpendicular
+to $u$. Set $F=[u,v]$. Then $\|E(I-FF^T)\|=o(1)$ by \eqref{correct}
+and the bound on $s_2(Y)$. This proves \eqref{compression} with this $F$
+as well. We still have to prove $\|v\|_\infty=o(1)$. Write
+\[
+ \mathcal K=\begin{pmatrix}0&M&0\\ M&\alpha&\beta\\0&\beta&\gamma\end{pmatrix},
+ \qquad F^TEF=\begin{pmatrix}\alpha&\beta\\\beta&\gamma\end{pmatrix}.
+\]
+By \eqref{compression}, $s_3(\mathcal K)\ge1-o(1)$. The last column of $\mathcal K^{-1}$
+is $(-\beta/(M\gamma),0,1/\gamma)^T$. Hence
+$1/|\gamma|+|\beta|/(M|\gamma|)=O(1)$.
+Using $Ev=Yv+Dv$, $FF^TEv=\beta u+\gamma v$ and
+$M\|u\|_\infty\le\delta$ we obtain
+\[
+ \|v\|_\infty\le
+ \frac{\max_i\|Y_i\|+\|D\|+\|E(I-FF^T)\|}{|\gamma|}
+         +\frac{\delta|\beta|}{M|\gamma|}=o(1).
+\]
+This estimate does not require an upper bound on $M$ or $|\beta|$.
+
+\smallskip
+\noindent\emph{Step 4. Splitting the complement.}
+In both cases $F$ has $r$ orthonormal columns with maximum row norm $o(1)$.
+We have proved that
+\begin{equation}\label{model}
+ A=\begin{pmatrix} I_k&0\\0&F\end{pmatrix}
+ \mathcal K\begin{pmatrix} I_k&0\\0&F\end{pmatrix}^{T}
+ +o_{\rm op}(1),\qquad
+ \mathcal K=\begin{pmatrix}0& CF\\ F^TC^T&F^TEF\end{pmatrix}.
+\end{equation}
+The block $B_{H,H}$ has bounded size and vanishing entries. The original
+diagonal has also been absorbed into the error. In particular
+$s_{r+1}(\mathcal K)\ge1-o(1)$ and $s_k(CF)=s_k(C)\gtrsim1$.
+Split $J=W\sqcup Z$ so that $F_W^TF_W$ and $F_Z^TF_Z$ are between
+$I_r/3$ and $2I_r/3$. A fair split has expected squared Hilbert--Schmidt
+deviation from $I_r/2$ equal to $\frac14\sum_i\|F_i\|^4=o(1)$.
+
+For $R,G$ as in Section~\ref{sec:repeated}, restriction of \eqref{model}
+gives
+\[
+ \binom R G=
+ \begin{pmatrix}0&F_W\\ I_k&0\end{pmatrix}
+ \mathcal K\begin{pmatrix}I_k&0\\0&F_Z\end{pmatrix}^{T}+o_{\rm op}(1).
+\]
+In particular $s_{r+1}\binom R G\ge s_{r+1}(\mathcal K)/3-o(1)$. We shall use
+\begin{equation}\label{augmented}
+ s_{r+1}\binom R G\gtrsim1,\quad s_k(R_{\cdot,H})\gtrsim1,\quad
+ \|(I-P_W)R\|=o(1),\quad s_r(R)\gtrsim1 .
+\end{equation}
+Here $R_{\cdot,H}$ consists of the first $k$ columns. In fact
+$R_{\cdot,H}=C_{\cdot,W}^T=F_W(CF)^T$, since $F$ contains the row space of $C$
+in its range. We write $P_W$ for the orthogonal projection onto the column space of $F_W$. For the last inequality use $R_{\cdot,H}$ if $k=r$ and deletion of one row
+from $\binom R G$ if $k=1<r$.
+
+\smallskip
+\noindent\emph{Step 5. Two tests of the row space.}
+When $k=r$ take $B_0=R_{\cdot,H}$. For $k=1<r$, project the columns of $R$
+orthogonally off the column $a=R_{\cdot,H}$. The resulting matrix has norm at
+least $s_2(R)$ and its first column vanishes. Take a unit $v_0\in\R^Z$
+attaining this norm for the projected $R_{\cdot,Z}$.
+Then $B_0=[a,R_{\cdot,Z}v_0]$ has area $\gtrsim\|a\|$. This gives the required lower bound on the volume.
+The first column is exactly in the range of $F_W$ and the second
+column after projection off $a$ is within $o(1)$ in norm of that space.
+Its projected length is bounded below. Thus both orthonormal directions
+constructed by Gram--Schmidt are within $o(1)$ of the range of $F_W$.
+The same conclusion holds for $k=r$ by \eqref{augmented}.
+For $y=F_W x$ with $\|y\|=1$ we have $\|x\|\le\sqrt3$.
+Thus $\|y\|_\infty\le\sqrt3\max_i\|F_i\|=o(1)$. This proves (iii) for $B_0$.
+
+To produce a single row $g$, replace $R$ temporarily by its rank $r$
+singular value truncation $R_*$, at cost $o(1)$ by \eqref{augmented}.
+In orthonormal bases, deleting zero output rows of $R_*$, write
+\[
+            \binom{R_*}{G}=
+            \begin{pmatrix}D_*&0\\ L_*&J_*\end{pmatrix},
+           \qquad D_*=\diag(s_1(R),\ldots,s_r(R)).
+\]
+Project the output off the span of the first $r$ columns. The remaining
+operator has norm $\gtrsim1$ by \eqref{augmented} and the rank bound
+for the part subtracted. Take a top unit left singular vector $(p,q)$
+of this projected operator. It is perpendicular to the first $r$
+columns of the matrix in the last display and $\|q^TJ_*\|\gtrsim1$. In particular
+$q^TL_*D_*^{-1}=-p^T$. Keeping just the bottom row combination $g=q^TG$,
+add $p^T$ times the top rows to it. This row operation has norm at most two and leaves
+the block diagonal matrix with blocks $D_*$ and $q^TJ_*$. It follows
+that $\|g\|\gtrsim1$ and $s_{r+1}\binom Rg\gtrsim1$ after restoring $R$.
+On restricting the domain to $\ker g$ we retain at least $r$ singular
+values bounded below, by intersecting a top $(r+1)$-dimensional right
+singular subspace with this hyperplane. Choose $V$ as an orthonormal
+frame of $r$ such directions. Then $s_r(B_1)\gtrsim1$.
+By \eqref{augmented} every unit vector in the range of $B_1$ has
+distance $o(1)$ from the range of $F_W$, which gives (iii).
+All lower bounds in (i)--(iii) therefore hold with some fixed positive
+parameter along the subsequence, a contradiction.
+\end{proof}
+
+For two eigenvalues we only need the first steps of this argument.
+
+\begin{lemma}\label{geometrytwo}
+There is $\eta\in(0,1/6]$ with the following property. Suppose
+$s_2(A)\ge1$ and $\max_{ij}|A_{ij}|\le\eta$. Then either
+$\calD_2(A)\ge\eta$, or there is an index $i$ such that, with
+$J=\{i\}^c$ and $v=A_{J,i}$,
+\begin{equation}\label{twostructure}
+ \|v\|\ge\eta,\qquad |v^TA_{J,J}v|\le3\|v\|^4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If the property holds for some $\eta$, it holds for every smaller
+$\eta$. Suppose that it fails for every $\eta>0$. As in the proof of
+Proposition~\ref{geometry} with $m=2$, we obtain a sequence with
+$s_2(A)\ge1$, $\max_{i,j}|A_{ij}|\to0$ and $\calD_2(A)\to0$, such that
+\eqref{twostructure} fails for every $i$ with $\eta=1/l$ at the $l$th
+term. Steps~1--4 of that proof apply with $m=2$, so that $r=k=1$. Let
+$H=\{i\}$ be the row chosen in Step~1, so that $C=v^T$, $\|v\|=M\gtrsim1$
+and $F=U=u$ with $u=v/M$. In~\eqref{model} we have $CF=M$, and
+$F^TEF=\gamma$ with $\gamma=u^TEu$. Thus
+\[
+ \mathcal K=\begin{pmatrix}0&M\\ M&\gamma\end{pmatrix},\qquad
+ s_2(\mathcal K)\ge1-o(1).
+\]
+Since $s_1(\mathcal K)s_2(\mathcal K)=|\det\mathcal K|=M^2$ and
+$s_1(\mathcal K)\ge|\tr\mathcal K|/2=|\gamma|/2$, we get
+$|\gamma|\le2M^2/(1-o(1))$. As $E=A_{J,J}-\diag(A_{J,J})$,
+\[
+ u^TA_{J,J}u=\gamma+\sum_{j\in J}u_j^2A_{jj}=\gamma+o(1).
+\]
+Since $M\gtrsim1$, for large $l$ we have $\|v\|\ge1/l$ and
+$|v^TA_{J,J}v|=M^2|u^TA_{J,J}u|\le3M^4$, a contradiction.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{main} and~\ref{smallball}}\label{sec:finish}
+If $s_m(A)\ge s>0$, the change $Y=KX$ gives densities bounded by one and
+\[
+ Q=\frac{s}{K^2}\left(Y^T(A/s)Y+(K/s)b^T Y+K^2 c/s\right).
+\]
+We work at $K=s=1$. Section~\ref{sec:smallentries} treats small entries
+for three eigenvalues. Section~\ref{sec:onetwo} collects estimates in one
+and two variables, which are used for Theorem~\ref{smallball} and for
+large entries. Shrink $\eta$ if necessary, so that
+Proposition~\ref{geometry} with $m=3$ and Lemma~\ref{geometrytwo} hold
+with a common $\eta\in(0,1/6]$.
+
+\subsection{Small entries}\label{sec:smallentries}
+Suppose $\max|A_{ij}|\le\eta$ and $s_3(A)\ge1$.
+Propositions~\ref{geometry} and \ref{overlap} imply
+\begin{equation}\label{noentry}
+    \avT|\phi_Q(t)|\dd t\le
+          C T^{-5/4}\log(eT)^{1/4},\qquad T\ge1.
+\end{equation}
+Indeed in the other branch, $\calD_3(A)\ge\eta$, some cut has
+$E_3(A_{I,J})\ge4^{-3}\eta$ and Lemma~\ref{ordinary} gives even
+$C T^{-3/2}$. The sum of the integrals over dyadic intervals
+is finite, giving a continuous bounded density by Fourier inversion.
+In fact for $0<|h|\le1$,
+\begin{equation}\label{mod}
+ \sup_z |p_Q(z+h)-p_Q(z)|
+          \le C |h|^{1/4}\log(e/|h|)^{1/4}.
+\end{equation}
+Multiply the bound on each integral by $C\min(1,T|h|)$ and sum
+on either side of $T=1/|h|$.
+
+For later use, for any real random variable $V$,
+\begin{equation}\label{sm}
+ \sup_z\PP(|V-z|\le h)\le Ch\int_{-1/h}^{1/h}|\phi_V(t)|\dd t .
+\end{equation}
+This follows by majorizing the interval indicator by a constant times
+$(\sin((V-z)/(2h))/((V-z)/(2h)))^2$, whose kernel has triangular Fourier
+transform.
+
+\subsection{Estimates for one and two variables}\label{sec:onetwo}
+Write $Q$ as a quadratic in a set of $l$ original coordinates $x$
+with invertible principal block $D$. On completing the square,
+\begin{equation}\label{schur}
+ Q=(x-\mu)^TD(x-\mu)+S,\qquad
+ A_S=A_{J,J}-A_{J,H}D^{-1}A_{H,J},
+\end{equation}
+where $H$ indexes $x$, $J=H^c$, and $\mu,S$ are respectively affine
+and quadratic in the remaining coordinates. If $s_m(A)\ge1$ and $l<m$,
+then $s_{m-l}(A_S)\ge1$. Indeed intersect a top $m$-dimensional right
+singular space with the kernel of the $H$ rows of $A$. On the intersection
+a vector is $(-D^{-1}A_{H,J}y,y)$ and its image is $(0,A_S y)$.
+Projection onto $y$ is injective, and $\|A_Sy\|\ge\|y\|$ there.
+
+For $l=1$, $D=(a)$, conditioning outside the coordinate gives the
+density bound
+\begin{equation}\label{one}
+                   |a|^{-1/2}|z-S|^{-1/2}
+\end{equation}
+by the two inverse branches of the square. For $l=2$ suppose the
+off-diagonal entry has modulus $b_0\ge\eta$ and both diagonal
+entries have modulus at most $b_0/2$. Then the conditional density is
+bounded by
+\begin{equation}\label{pair}
+         \frac C{b_0}\left(1+\logp\frac{C b_0}{|z-S|}\right)
+        \le C_\eta(1+\logp(1/|z-S|)).
+\end{equation}
+Here $\logp v=\max(0,\log v)$. To see this translate by $\mu$ and
+divide by $b_0$. The normalized matrix has eigenvalues of opposite signs
+with moduli between $1/2$ and $3/2$. Outside the unit disk one partial
+derivative has modulus at least $1/\sqrt2$. Integrate in that coordinate
+using its density cap and at most two inverse branches, then integrate
+the other density. Sum the two bounds. Inside the disk dominate the
+joint density by one. A linear change with uniformly bounded norm and
+inverse norm reduces the polynomial to $uv$ on a bounded square.
+For the two signs of $u$, the range $|u|\in[|z-S|/(Cb_0),C]$ gives the logarithm by
+integration of $1/|u|$. Both \eqref{one} and \eqref{pair} express
+domination of conditional measures and can be averaged by Tonelli.
+
+\begin{lemma}\label{onevalue}
+If $s_1(A)\ge1$, then $\sup_z\PP(|Q-z|\le h)\le C\sqrt h$ for $0<h\le1$.
+\end{lemma}
+\begin{proof}
+For a diagonal entry of modulus at least $1/2$, integrate \eqref{one}.
+Otherwise the diagonal part of $A$ has operator norm less than $1/2$, so
+the off-diagonal part has operator norm, and hence Hilbert--Schmidt norm,
+at least $1/2$. Thus $\calD_1(A)\ge1/4$. Apply Lemma~\ref{ordinary} on a cut with
+$E_1\ge1/16$ and then \eqref{sm}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{smallball}]
+Let $0<h\le1$. For $w\in\R$ we use the elementary bound
+\begin{equation}\label{halfint}
+ \int_{w-h}^{w+h}|y|^{-1/2}\dd y\le\frac{12h}{\sqrt{|w|+h}} .
+\end{equation}
+For $|w|\ge2h$ the integrand is at most
+$(|w|-h)^{-1/2}\le\sqrt3(|w|+h)^{-1/2}$. For $|w|<2h$ the integral is at
+most $4\sqrt{3h}$, and $\sqrt h\le\sqrt3\,h(|w|+h)^{-1/2}$.
+
+\emph{Small entries.} Suppose $\max_{i,j}|A_{ij}|\le\eta$. If
+$\calD_2(A)\ge\eta$, some cut has $E_2(A_{I,J})\ge\eta/16$.
+Lemma~\ref{ordinary} gives $|\phi_Q(t)|\le C/|t|$, and~\eqref{sm} gives
+$\sup_z\PP(|Q-z|\le h)\le Ch\log(e/h)$. Otherwise take $i$, $J$ and $v$
+as in Lemma~\ref{geometrytwo}, and put $M=\|v\|\ge\eta$. We have
+$Q=a_{ii}X_i^2+\beta X_i+Q_J$ with $\beta=2v^TX_J+b_i$, where $Q_J$
+depends only on $X_J$. By Lemma~\ref{proj} with $j=1$, the variable
+$v^TX_J$ has density at most $C/M$, so $\beta$ has density at most
+$C/\eta$.
+
+If $a_{ii}=0$, then conditionally on $X_J$ the variable $Q$ is affine
+in $X_i$ with slope $\beta$, and
+$\PP(|Q-z|\le h\mid X_J)\le\min(1,2h/|\beta|)$. Hence
+\[
+ \PP(|Q-z|\le h)\le\frac C\eta\int_{-1}^1\min\Big(1,\frac{2h}{|y|}\Big)\dd y+2h
+ \le C_\eta h\log(e/h).
+\]
+
+If $a_{ii}\ne0$, complete the square in $X_i$ as in~\eqref{schur} with
+$l=1$. The form $S$ depends only on $X_J$, and its matrix is
+$A_S=A_{J,J}-vv^T/a_{ii}$. With $u=v/M$, \eqref{twostructure} and
+$|a_{ii}|\le\eta\le1/6$ give
+\[
+ |u^TA_Su|\ge\frac{M^2}{|a_{ii}|}-\frac{|v^TA_{J,J}v|}{M^2}
+ \ge\frac{M^2}{|a_{ii}|}-3M^2\ge\frac{M^2}{2|a_{ii}|}=:\Lambda .
+\]
+Thus $s_1(A_S)\ge\Lambda$. Lemma~\ref{onevalue} applied to $S/\Lambda$
+gives $\sup_w\PP(|S-w|\le\eps)\le C\sqrt{\eps/\Lambda}$ for $0<\eps\le\Lambda$,
+and this holds trivially for $\eps>\Lambda$. By~\eqref{one}
+and~\eqref{halfint},
+\[
+ \PP(|Q-z|\le h\mid X_J)\le
+ \min\Big(1,\frac{12h}{\sqrt{|a_{ii}|\,|S-z|}}\Big).
+\]
+Therefore
+\[
+ \PP(|Q-z|\le h)\le\int_0^1\PP\Big(|S-z|<\frac{144h^2}{|a_{ii}|\sigma^2}\Big)\dd\sigma
+ \le\int_0^1\min\Big(1,\frac{C h}{\sigma\sqrt{|a_{ii}|\Lambda}}\Big)\dd\sigma .
+\]
+Since $|a_{ii}|\Lambda=M^2/2\ge\eta^2/2$, the last integral is at most
+$C_\eta h\log(e/h)$.
+
+\emph{Large entries.} Suppose $\max_{i,j}|A_{ij}|>\eta$.
+If $|a_{ii}|\ge\eta/2$, integrate \eqref{one} over $[z-h,z+h]$ to get
+at most $C_\eta h(|S-z|+h)^{-1/2}$. By \eqref{schur} and
+Lemma~\ref{onevalue}, the expectation of the last factor is at most
+$C\log(e/h)$, by splitting at $h,2h,4h,\ldots,1$.
+If no such diagonal exists use \eqref{pair}, whose integral on any
+interval of length $2h$ is at most $C_\eta h\log(e/h)$.
+This proves~\eqref{eq:smallball}. The moment estimate follows
+by integrating the small-ball estimate against $\alpha h^{-1-\alpha}\dd h$
+and rescaling.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, the bound]
+In the scalar case of the preceding proof, $s_2(A_S)\ge1$. Average
+\eqref{one} using Theorem~\ref{smallball} at $\alpha=1/2$. In the pair
+case $s_1(A_S)\ge1$, so Lemma~\ref{onevalue} gives
+\[
+       \sup_z\E\logp(1/|S-z|)
+            \le\int_0^\infty C e^{-v/2}\dd v<\infty .
+\]
+Use \eqref{pair}. Together with the small-entry case this proves the
+essential bound, and rescaling gives \eqref{mainbound}.
+\end{proof}
+
+\subsection{Continuity of the density}
+We give the argument separately because \eqref{one} alone need not
+define a continuous function of the level.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Fix $A$ of rank at least three and a coordinate $i$. Replace its
+density $f_i$ by another $g_i$ with the same cap one, leaving the other
+coordinates unchanged. Under the product law with marginal
+$(f_i+g_i)/2$ use the weight
+\[
+       W=\frac{2|f_i(X_i)-g_i(X_i)|}{f_i(X_i)+g_i(X_i)}
+\]
+with $0/0=0$. This weight dominates the absolute change of the
+pushforward in the sense of measures, $0\le W\le2$ and
+$\E W=\|f_i-g_i\|_1$.
+
+If some $j\ne i$ has $a_{jj}\ne0$, condition outside $j$. By
+\eqref{one} the density of the weighted measure is bounded by
+$C_A\E W|S-z|^{-1/2}$. The matrix of $S$ has rank at least two.
+For $1<q<2$ and $1/q+1/q'=1$ we have
+$\|W\|_{q'}\le 2^{1/q}(\E W)^{1-1/q}$. H\"older's inequality and
+Theorem~\ref{smallball} therefore bound this density by
+$C_{A,q}(\E W)^{1-1/q}$. If every other diagonal vanishes, there must be
+a nonzero off-diagonal element with both indices different from $i$,
+since otherwise $\rank A\le2$. Use this pair in \eqref{pair}, with a
+constant depending on the fixed entry. The remainder has positive rank.
+By Lemma~\ref{onevalue} and scaling, its logarithmic factor has all
+finite moments uniformly in $z$. This gives the same continuity estimate
+in the changed marginal.
+
+Convolve each coordinate density with a centered Gaussian of variance
+$\eps^2$. For fixed $\eps>0$ and conditionally on $X$, the characteristic
+function of the resulting polynomial has modulus at most
+$\prod_{\lambda\ne0}(1+4\eps^4 t^2\lambda^2)^{-1/4}$, by the
+one-dimensional Gaussian integral in each eigendirection, with
+multiplicity. This envelope is integrable. The smoothed laws thus have
+densities in $C_0(\R)$. Changing the coordinates one at a time as above
+shows that these densities are uniformly Cauchy as $\eps\downarrow0$,
+since Gaussian smoothing converges in $L^1$ and preserves the bound
+\eqref{eq:cap}. Indeed, the essential supremum estimate on the
+difference of two smoothed densities is a uniform estimate by continuity.
+Their uniform limit is a density of $Q$ by weak convergence.
+\end{proof}
+
+\section{Extensions}\label{sec:extensions}
+
+\subsection{Linear images of product measures}
+We first allow different bounds on the coordinate densities.
+
+\begin{corollary}\label{anisotropic}
+Let $Y_i$ be independent with densities bounded by $K_i>0$,
+$D=\diag(K_i^{-1})$, $X=LY+a$, and let $A$ be real symmetric. If
+$s_3(DL^TALD)>0$, the density of $X^TAX+b^TX+c$ belongs to $C_0(\R)$
+and is bounded by $C/s_3(DL^TALD)$.
+The same conclusion holds conditionally with random data whenever
+the stated independence and bounds hold conditionally,
+$s_3(DL^TALD)>0$ almost surely, and all coefficients, linear maps,
+translations and bounds are measurable with respect to the
+conditioning $\sigma$-field. In that case
+the unconditional bound is the expectation of the conditional bound,
+provided it is finite.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} to $D^{-1}Y$, absorbing the translation into
+the affine terms. For the conditional assertion one may use limits of
+interval averages to select a measurable continuous version of each
+conditional density. Dominated convergence gives continuity and decay at
+infinity after mixing.
+\end{proof}
+
+\subsection{Infinite quadratic forms}
+The interval bound is stable under convergence in law. If
+$Q_j\Rightarrow Q$ and the bounds on $\|p_{Q_j}\|_\infty$ have finite
+lower limit $M$, the open-interval Portmanteau inequality gives
+$\PP(Q\in I)\le M|I|$ for every open interval $I$. Thus $Q$ has a density
+bounded by $M$. Continuity is not implied by this limit argument.
+
+For example, suppose $X_i$ are independent, centered, with densities at
+most $K$ and uniformly bounded fourth moments. If $A$ is a real
+self-adjoint Hilbert--Schmidt matrix on $\ell^2$ with $s_3(A)>0$ and
+$b\in\ell^2$, the $L^2$ limit
+\[
+  \lim_{N\to\infty}\left[
+  \sum_{i,j\le N}a_{ij}(X_iX_j-\E X_iX_j)+\sum_{i\le N}b_iX_i
+  \right]
+\]
+has density bounded by $CK^2/s_3(A)$. Indeed the off-diagonal terms
+indexed by distinct unordered pairs are orthogonal. The centered
+diagonal sums and linear sums converge separately in $L^2$ by
+independence. The finite compressions converge in operator norm, proving
+the bound by the preceding observation. In this example the density
+also belongs to $C_0(\R)$. Indeed choose a fixed finite leading
+compression of size $N$ with positive third singular value and
+condition on all $X_j$ with $j>N$. The linear coefficients of the
+first $N$ variables are then $b_i+2\sum_{j>N}a_{ij}X_j$, well defined
+as $L^2$ limits. The terms in the tail alone, together with
+$-\sum_{i\le N}a_{ii}\E X_i^2$, give the random constant. Corollary~\ref{anisotropic} applies.
+
+\subsection{Some unbounded marginal densities}
+For $1<p<\infty$ put $\beta=1-1/p$. The next result trades the
+$L^\infty$ hypothesis against a condition on the eigenvectors or a larger
+number of eigenvalues. The eigenspaces refer to the original coordinate
+basis.
+
+\begin{theorem}\label{lp}
+Suppose the coordinates are independent. Each density either satisfies
+$\|f_i\|_\infty\le K$ or satisfies $\|f_i\|_p\le K^\beta$.
+In the following two cases $Q$ has a continuous density vanishing at
+infinity.
+\begin{enumerate}
+\item If $s_3(A)>0$, let $V$ be an orthonormal frame of three eigenvectors
+corresponding to the three largest eigenvalue moduli, and let $V_i$
+denote row $i$ of $V$. Suppose $\|V_i\|^2\le\beta/12$ for every coordinate for which we use only the
+$L^p$ bound. Then $\|p_Q\|_\infty\le C_p K^2/s_3(A)$.
+\item For any integer $a>2/\beta$, if $s_{2a+1}(A)>0$, then
+$\|p_Q\|_\infty\le C_{p,a}K^2/s_{2a+1}(A)$ with no condition on the
+eigenvectors.
+\end{enumerate}
+In particular, eleven eigenvalue moduli suffice for arbitrary $L^2$
+densities with $\|f_i\|_2\le\sqrt K$.
+\end{theorem}
+
+\begin{proof}
+Rescale to $K=1$. For a coordinate with just an $L^p$ bound, decompose
+its law into the pieces $\{f_i\le1\}$ and
+$\{2^{j-1}<f_i\le2^j\}$, $j\ge1$. Select the piece independently
+for each coordinate according to its probability $\pi_{ij}$.
+Zero-probability pieces are ignored. The resulting conditional
+densities have random caps $H_i=2^j/\pi_{ij}$, with $j=0$ on the
+first piece. Take $H_i=1$ for the originally bounded coordinates.
+For $t\ge1$,
+\begin{equation}\label{captail}
+                 \PP(H_i>t)\le C_p t^{-\beta}.
+\end{equation}
+Indeed, the pieces with $2^j\le t^{1/p}$ and $H_i>t$ have total mass
+at most $\sum_{2^j\le t^{1/p}}2^j/t$. The rest have
+$f_i>t^{1/p}/2$ and are controlled by the $L^p$ assumption.
+
+Take $d=3$ or $d=2a+1$ as appropriate, and let $V$ have the $d$ leading
+orthonormal eigenvectors as columns. Write $A=V\Lambda V^T+A_\perp$,
+where $\|A_\perp\|\le s_d(A)=s$ and $A_\perp V=0$.
+For a threshold $t$ discard the indices $B=\{i:H_i>t\}$, retaining
+$S=B^c$, and let $G=V_B^TV_B$. In case (1) set $a=1$ just for the
+compression argument. If the $a$th largest eigenvalue of $G$ is at most
+$1/4$, then
+\begin{equation}\label{retained}
+                            s_3(A_{S,S})\ge s/2 .
+\end{equation}
+To verify this, let $W$ be an orthonormal basis matrix for the spectral
+subspace of $G$ with eigenvalues at most $1/4$. Its codimension in
+$\R^d$ is $l\le a-1$. Put $J=W^T(I-G)W$ and $U=V_S W J^{-1/2}$.
+Since $(I-G)W=WJ$ and $J\ge3I/4$, the columns of $U$ are orthonormal.
+In particular $|S|\ge d-l$. Extend the columns by zeros on $B$, obtaining
+$\widetilde U$. Then $V^T\widetilde U=WJ^{1/2}$, so
+$\|(I-VV^T)\widetilde U\|\le1/2$ and
+\[
+ U^T A_{S,S}U=J^{1/2}W^T\Lambda WJ^{1/2}
+                     +\widetilde U^T A_\perp\widetilde U .
+\]
+The second term has norm at most $s/4$. The compression
+$W^T\Lambda W$ has at least $d-2l\ge3$ singular values at least $s$,
+by intersecting $\operatorname{ran}W$ with $\Lambda^{-1}\operatorname{ran}W$.
+Since $J\ge3I/4$ the first term has third singular value at least $3s/4$.
+Subtracting the possible loss $s/4$ proves \eqref{retained}.
+
+For (1) set $\theta=\beta/12$ and $\ell_i=\|V_i\|^2$.
+Only $\ell_i\le\theta$ can contribute to $\tr G$. Independence,
+\eqref{captail} and convexity give, for $\lambda=\beta(\log t)/\theta$,
+\[
+ \E e^{\lambda\tr G}
+ \le \exp\left(C_p t^{-\beta}\sum_{\ell_i\le\theta}
+                        (e^{\lambda \ell_i}-1)\right)
+ \le \exp(3C_p/\theta).
+\]
+Thus $\PP(\tr G>1/4)\le C'_p t^{-3}$.
+For (2), Cauchy--Binet and independence give
+\[
+ \E e_a(G)=\sum_{|I|=a}\vol(V_I)^2\PP(I\subset B)
+         \le \binom da (C_p t^{-\beta})^a .
+\]
+If the $a$th eigenvalue exceeds $1/4$, $e_a(G)>4^{-a}$.
+
+In either case let $T$ be the first dyadic threshold $1,2,4,\ldots$
+for which the eigenvalue test holds. The failure probability is
+$O(t^{-\gamma})$ with $\gamma=3$ in (1) and $\gamma=a\beta>2$
+in (2). Thus $\E T^2\le1+3C_{p,a}\sum_{j\ge0}2^{j(2-\gamma)}<\infty$.
+The sets of retained and discarded indices and the threshold $T$
+depend only on the piece labels. Once the labels are fixed, conditioning
+on the discarded variables preserves independence of the retained
+variables, whose densities are bounded by $T$. The discarded values
+change only the affine terms.
+Apply Theorem~\ref{main} and \eqref{retained}, then average the resulting
+bound $2CT^2/s$. Dominated convergence proves the $C_0$ assertion.
+\end{proof}
+
+\subsection{Small entries with no condition on the eigenvectors}
+The Fourier argument has a second consequence for unbounded densities.
+It uses a different assumption from Theorem~\ref{lp}.
+
+\begin{theorem}\label{lp2}
+Let $p>2$, $\|f_i\|_p\le K^{1-1/p}$ for all the independent coordinates,
+and $s=s_3(A)>0$. There is an absolute $\eta_0>0$ such that if
+$\max_{ij}|A_{ij}|\le\eta_0 s$, then $Q$ has a density in $C_0(\R)$
+bounded by $C_p K^2/s$.
+\end{theorem}
+\begin{proof}
+Rescale to $K=s=1$. By interpolation we may take $2<p\le4$, and
+$\|f_i\|_2\le1$. Prove the estimates for smooth compactly supported
+approximants with $L^p$ norms at most two, by truncating, normalizing
+and smoothing. The approximants satisfy $\|f_i\|_2\le2$, hence
+$\|w_i\|_\infty\le4$. Each approximant is bounded, as required for
+\eqref{pd}. The argument will be uniform in their $L^p$ norms and
+will not use any common bound on their suprema.
+
+First, every coordinate difference has density bounded by
+$\|f_i\|_2^2$ by Cauchy--Schwarz. Thus \eqref{projection} holds for
+the vector of differences, and \eqref{power} holds for exponents
+$u\ge4$ by applying \eqref{power} to the characteristic function
+$|\psi_i|^2$ of a difference with exponent $u/2$, after a bounded
+rescaling. In Lemma~\ref{ordinary} select each row with conditional
+marginal greater than $1/4$ until none remains. The retained mass is
+at least $4^{-j} E_j(M)$. The product amplitude on the selected
+coordinates has bounded $L^2$ norm as there are at most $j$ of them.
+Also $\|p_{LY}\|_2^2=p_{L(Y-Y')}(0)\le C_k/\vol(L)$ for the smooth
+inputs. These observations give the same ordinary cut estimate.
+Proposition~\ref{geometry} holds with the projection diagonals in (iii)
+at most $1/4$, on reducing $\eta_0$, since in its proof those diagonals
+tend to zero.
+
+For the repeated coordinates only the estimate \eqref{taverage}
+requires a new argument. Put $\rho=p/(p-2)\ge2$. By H\"older and
+Hausdorff--Young,
+\[
+       \|F_j(h_j,\cdot)\|_\rho
+         \le C_p\|f_j(\cdot) f_j(\cdot-h_j)\|_{p/2}\le C_p.
+\]
+The average of $|F_j(h_j,2tG_j\Delta)|^2$ on $[T,2T]$ is therefore
+at most $C_p(T|G_j\Delta|)^{-2/\rho}$ and also at most $w_j(h_j)^2$.
+Take their geometric mean for a component with
+$|G_j\Delta|\ge |g\Delta|/\sqrt{k}$, using the latter bound alone
+when $T|g\Delta|<1$. Since $w_j$ is bounded, this gives
+\[
+ \avT\mathcal A_t(\Delta)\dd t
+    \le C_p w(h)\min\{1,(T|g\Delta|)^{-1/\rho}\}.
+\]
+Integration on the central fiber as in \eqref{fiber} now costs
+$C_p T^{-1/\rho}/d_{1,S}$ since $1/\rho<1$.
+The resulting bound for the average of $|\phi_Q|$ is
+$C_p T^{-1-1/(4\rho)}$ for $r=2$. For fixed $n$, convergence of
+the product laws in total variation gives the same bound on each
+interval $[T,2T]$ in the limit. The series $\sum_{j\ge0}2^{-j/(4\rho)}$
+converges, so Fourier inversion proves the theorem.
+\end{proof}
+
+Without a restriction on $A$ beyond $s_3(A)>0$, an $L^p$ assumption
+with $1<p<3$ does not suffice. Indeed, fix
+$1<p<3$ and choose $1/3<\alpha<1/p$. Three independent variables with
+density $(1-\alpha)x^{-\alpha}\one_{(0,1)}(x)$ have finite $L^p$ norms,
+but for $A=I_3$,
+\[
+       \PP(X_1^2+X_2^2+X_3^2\le h)
+               \ge (h/3)^{3(1-\alpha)/2},\qquad 0<h<1 .
+\]
+The exponent is less than one, precluding a bounded density.
+
+\section*{Acknowledgments}
+
+We are grateful to Benjamin Schlein, with whom SS
+initiated this project in 2011, and to Fedor Nazarov for discussions
+of the problem.
+
+The work forms part of a project on the use of artificial intelligence
+in mathematics~\cite{MathBrainPaper}. The AI agents described below
+worked inside the Brain framework~\cite{BrainFramework} and were
+connected to Math Brain~\cite{MathBrainRepo}, which kept the earlier
+arguments, the calculations and the objections raised in the reviews,
+so that each agent started from the work of the agents before it. The
+proof of the estimate for disjoint sets in Section~\ref{sec:cross} is
+included here for completeness.
+
+\section*{Funding}
+
+YS and SS were supported in part by the Israel Science Foundation (ISF Grant 4101/25). YS was also supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+
+No data or computer code is used in the proofs.
+
+\section*{Declaration of competing interest}
+
+YS holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The question studied here, and the conjecture that three eigenvalues
+suffice, come from the authors. YS directed a group of AI
+agents, OpenAI Codex and ChatGPT and Anthropic Claude, working through
+the Brain framework and Math Brain. The result was reached in stages.
+In September 2026 the agents settled the case of a form that separates
+into independent blocks, and gave the examples showing that one or two
+eigenvalues do not suffice. They then proved a bound under nine large
+eigenvalues and, by decoupling with random signs on the eigenvectors,
+the bound $270K^2/s_5(A)$ under five large eigenvalues~\cite{Five}.
+One proposition of that manuscript was checked in the Lean proof
+assistant. The reduction from five eigenvalues to three in
+Sections~3--5 rests on the Fourier estimate for a submatrix whose row
+and column sets may intersect. Codex agents produced that estimate,
+the selection of the submatrix and the extensions to densities in
+$L^p$. ChatGPT and Codex wrote the manuscript.
+
+In the final revision SS used Anthropic Claude (model Claude
+Opus~5.5) to rewrite parts of the introduction, to locate references,
+and to write the proof of~\eqref{power}, which follows Ball and
+Nazarov~\cite{BN}, and of Lemma~\ref{proj}, which replaces an appeal
+to~\cite{RV}. Claude also proposed the argument that improves
+Theorem~\ref{smallball} to the optimal order, through
+Lemma~\ref{geometrytwo} and the conditioning in
+Section~\ref{sec:finish}.
+
+Twenty Codex agents (model gpt-6.3-astra, reasoning effort ultra) read
+the manuscript independently, in two rounds of ten. Two reviewers in
+the second round noted that Lemma~\ref{ordinary} must state that its index sets
+form a partition; the hypothesis is now in the statement, and each
+application of the lemma was checked against it. No reviewer reported
+an unresolved gap. These were internal reviews, not peer review, and
+no proof assistant was used for the present paper. The authors stand
+behind every mathematical claim and citation, and assume full
+responsibility for any remaining error.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ball}
+K.~Ball,
+\emph{Cube slicing in $\mathbf R^n$},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{97} (1986), no.~3, 465--473.
+\url{https://doi.org/10.1090/S0002-9939-1986-0840631-0}
+
+\bibitem{BN}
+K.~Ball and F.~Nazarov,
+\emph{Little level theorem and zero-Khinchin inequality for sums of
+independent random variables}, unpublished manuscript, 1996.\\
+\url{https://users.math.msu.edu/users/fedja/Preprints/levzer.tex}
+
+\bibitem{BGKS}
+J.~Banks, J.~Garza-Vargas, A.~Kulkarni and N.~Srivastava,
+\emph{Overlaps, eigenvalue gaps, and pseudospectrum under real Ginibre
+and absolutely continuous perturbations},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{60} (2024),
+no.~4, 2736--2766. \url{https://doi.org/10.1214/23-AIHP1400}
+
+\bibitem{ESY}
+L.~Erd\H{o}s, B.~Schlein and H.-T.~Yau,
+\emph{Wegner estimate and level repulsion for Wigner random matrices},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2010} (2010), no.~3, 436--479.
+\url{https://doi.org/10.1093/imrn/rnp136}
+
+\bibitem{LPP}
+G.~Livshyts, G.~Paouris and P.~Pivovarov,
+\emph{On sharp bounds for marginal densities of product measures},
+Israel J.\ Math.\ \textbf{216} (2016), 877--889.
+\url{https://doi.org/10.1007/s11856-016-1431-5}
+
+\bibitem{MSDOS}
+A.~Maltsev and B.~Schlein,
+\emph{Average density of states for Hermitian Wigner matrices},
+Adv.\ Math.\ \textbf{228} (2011), no.~5, 2797--2836.
+\url{https://arxiv.org/abs/1011.5594}
+
+\bibitem{MSWegner}
+A.~Maltsev and B.~Schlein,
+\emph{A Wegner estimate for Wigner matrices},
+in: Entropy and the Quantum~II, Contemp.\ Math.\ \textbf{552},
+Amer.\ Math.\ Soc., Providence, RI, 2011, 145--160.
+\url{https://arxiv.org/abs/1103.1473}
+
+\bibitem{Rogozin}
+B.~A.~Rogozin,
+\emph{Estimation of the maximum of a convolution of bounded densities},
+Theory Probab.\ Appl.\ \textbf{32} (1987), no.~1, 48--56.
+\url{https://doi.org/10.1137/1132004}
+
+\bibitem{RV}
+M.~Rudelson and R.~Vershynin,
+\emph{Small ball probabilities for linear images of high-dimensional distributions},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2015} (2015), no.~19, 9594--9617.
+\url{https://doi.org/10.1093/imrn/rnu243}
+
+\bibitem{Five}
+Y.~Shmalo, \emph{Quadratic forms with five large singular values have bounded densities},
+manuscript, September 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.\\
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.\\
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026.\\
+\url{https://doi.org/10.5281/zenodo.24150837}.\\
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\end{thebibliography}
+
+\end{document}
